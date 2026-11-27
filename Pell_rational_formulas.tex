@@ -1,0 +1,222 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=28mm,top=24mm,bottom=24mm]{geometry}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=teal!55!black]{hyperref}
+\hypersetup{pdftitle={Fixed rational formulas for two-square representations in Lucas sequences},pdfsubject={A finiteness theorem for Fibonacci and Pell numbers},pdfkeywords={Pell numbers, Fibonacci numbers, Lucas sequences, rational functions, sums of squares}}
+\setlength{\parindent}{1.15em}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{1em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem*{corollary}{Corollary}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Ocal}{\mathcal O}
+\newcommand{\tr}{^{\mathsf T}}
+\newcommand{\sqr}{\sqrt{D}}
+\setcounter{secnumdepth}{0}
+\begin{document}
+\begin{center}
+{\LARGE\bfseries Fixed rational formulas for two-square\\[2pt]
+representations in Lucas sequences\par}
+\vspace{7pt}
+{\small Research note $\,\cdot\,$ 27 November 2026\par}
+\end{center}
+\begin{abstract}\noindent
+Let $U_0=0$, $U_1=1$ and $U_{n+2}=kU_{n+1}+U_n$, with $k$ a fixed positive
+integer. For $p=2h+1$, the identity $U_p=U_h^2+U_{h+1}^2$ gives one
+representation by two squares. We prove that a fixed pair of rational functions
+of $U_h,U_{h+1}$ gives an inequivalent integral representation at only
+finitely many odd prime indices $p$. The exceptional indices are effectively
+computable from the two functions and $k$. This includes the Fibonacci
+and Pell sequences. A fixed rational rotation can give a second representation
+at infinitely many composite indices.
+\end{abstract}
+
+\section{The statement}
+Two ordered pairs of integers are equivalent if one is obtained from the
+other by changing signs and possibly interchanging the coordinates.
+The identity above is classical for $k=1,2$ \cite{bravo} and follows
+in general from the addition law below. In particular, the Pell number
+$P_{19}=6\,625\,109$ has the two representations
+\[
+ 985^2+2378^2=1703^2+1930^2.
+\]
+In this example the rational rotation with rows $(35,12)/37$ and
+$(-12,35)/37$ takes the first pair to the second. How often could the
+same formulas produce another integral representation at a prime index?
+
+\begin{theorem}\label{thm}
+Fix an integer $k\ge1$ and $F,G\in\Q(A,B)$. Only finitely many odd primes $p=2h+1$
+have all three of the following properties. The functions are defined and
+integer-valued at $(a,b)=(U_h,U_{h+1})$, their values satisfy
+$F(a,b)^2+G(a,b)^2=U_p$, and $(F(a,b),G(a,b))$ is inequivalent to
+$(a,b)$. The finite set can be determined effectively.
+\end{theorem}
+
+The theorem concerns fixed formulas in the two stated inputs. It allows
+nonlinear numerators and denominators of arbitrary degree. The prime index
+restriction is essential, as the example at the end shows. For $k=2$,
+the result restricts one possible approach to finding a second representation
+of a Pell number. Writing $(1+\sqrt2)^p=X_p+P_p\sqrt2$, the underlying
+question is whether $X_p$ and $P_p$ can both be prime at a prime index
+$p>59$. That question remains open.
+\href{https://lefttosolve.com/p/oeis-a331234}{Project statement for OEIS A331234}.
+
+For context, Berrizbeitia, Chapman, Luca and Mendoza give representations
+of prime-index Lucas terms by quadratic forms that depend on the index
+\cite{bclm}. Corvaja and Zannier study integral values of quotients of
+general recurrences \cite{cz}. For the quadratic unit used here the necessary
+integrality criterion has a short elementary proof.
+
+\section{What integrality forces on the Cassini conic}
+Write $D=k^2+4$, $K=\Q(\sqr)$, $\alpha=(k+\sqr)/2$ and
+$\beta=(k-\sqr)/2=-\alpha^{-1}$. The integer $D$ is nonsquare for $k\ge1$.
+The element $\alpha>1$ is a quadratic unit. Let $\sigma$ denote the
+nontrivial automorphism of $K$. Fix a parity of $h$ and put $e=(-1)^h$.
+At $T=\alpha^h$, the two adjacent terms are the values of
+\begin{equation}\label{param}
+ A(T)=\frac{T-e/T}{\sqr},\qquad
+ B(T)=\frac{\alpha T+e\alpha^{-1}/T}{\sqr}.
+\end{equation}
+Both functions are fixed by applying $\sigma$ to their coefficients and
+simultaneously replacing $T$ by $e/T$. Binet's formula, or the recurrence,
+gives
+\begin{equation}\label{conic}
+ B^2-kAB-A^2=e,\qquad
+ H(T):=A^2+B^2=\frac{\alpha T^2+\alpha^{-1}T^{-2}}{\sqr}.
+\end{equation}
+In particular, $H(\alpha^h)=U_{2h+1}$.
+
+\begin{lemma}\label{laurent}
+Suppose $f\in K(T)$ takes algebraic integer values at infinitely many
+$T=\alpha^h$ on the chosen parity. Then $f\in K[T,T^{-1}]$.
+\end{lemma}
+\begin{proof}
+For $f\ne0$, write $f=P/Q$ with $P,Q\in\Ocal_K[T]$ coprime over $K$.
+The polynomial Euclidean algorithm and clearing constant denominators give
+$JP+LQ=C$ for $J,L\in\Ocal_K[T]$ and $0\ne C\in\Ocal_K$.
+If $f(\alpha^h)$ is integral and $Q(\alpha^h)\ne0$, it follows that
+$Q(\alpha^h)$ divides $C$ in $\Ocal_K$. Its absolute norm is therefore at
+most $|N_{K/\Q}(C)|$. Let $m,n$ be the least and greatest exponents of
+$Q$ and write $q_j$ for its coefficients. Since
+$\sigma(\alpha^h)=e/\alpha^h$, along the chosen parity
+\[
+ |N_{K/\Q}(Q(T))|=|Q(T)Q^\sigma(e/T)|
+       \sim |q_n\sigma(q_m)|\,T^{n-m} \qquad(T=\alpha^h\to\infty).
+\]
+Boundedness forces $n=m$, so $Q$ is a monomial. The zero function already
+has the asserted form.
+\end{proof}
+
+\begin{lemma}\label{linear}
+Suppose $f=F(A(T),B(T))$ and $g=G(A(T),B(T))$ belong to $K[T,T^{-1}]$
+and $f^2+g^2=H$. Then on this conic
+$(f,g)\tr=L(A,B)\tr$ for a single rational orthogonal matrix $L$.
+\end{lemma}
+\begin{proof}
+In the real embedding $\sqr>0$, the highest and lowest coefficients of two
+squares cannot cancel. By \eqref{conic}, the only possible exponents in
+$f$ and $g$ are $-1,0,1$. Each function is invariant under the involution
+in \eqref{param}, so it has the form
+$uT+v+e\sigma(u)T^{-1}$ with $u\in K$, $v\in\Q$.
+The coefficients of $T$ in $A,B$ form a $\Q$-basis of $K$, since their
+ratio is $\alpha$ or $\alpha^{-1}$. Thus $ (f,g)\tr=Lz+c$ with
+$z=(A,B)\tr$, $L\in M_2(\Q)$ and $c\in\Q^2$.
+Put $S=\left(\begin{smallmatrix}-1&-k/2\\-k/2&1\end{smallmatrix}\right)$.
+The polynomial $\|Lz+c\|^2-\|z\|^2$ vanishes on the curve
+$z\tr Sz=e$. Its projective closure is a nonsingular conic since
+$e\ne0$ and $\det S=-D/4\ne0$. The parametrization gives infinitely many
+distinct points, so by B\'ezout's theorem the polynomial of degree at most
+two is a scalar multiple $\lambda(z\tr Sz-e)$, with $\lambda\in\Q$.
+Comparing its quadratic, linear and constant parts gives
+\[
+ L\tr L=I+\lambda S,\qquad L\tr c=0,\qquad c\tr c=-e\lambda.
+\]
+If $c\ne0$, then $L$ is singular and
+$0=\det(I+\lambda S)=1-D\lambda^2/4$. This would make $D$ a rational
+square. Hence $c=0$, whence $\lambda=0$ and $L\tr L=I$.
+\end{proof}
+
+\section{Why prime indices give only finitely many exceptions}
+\begin{proof}[Proof of Theorem \ref{thm}]
+If there were infinitely many exceptions, one parity of $h$ would contain
+infinitely many. On it $f^2+g^2=H$ as a rational function identity, since
+the equality holds at infinitely many distinct $T$. Lemmas
+\ref{laurent} and \ref{linear} then give a fixed $L\in O_2(\Q)$.
+Write its first row as $(s,t)/d$ with $d>0$ and $\gcd(s,t,d)=1$.
+We have $s^2+t^2=d^2$, so $\gcd(s,d)=1$. The second row is
+$\pm(-t,s)/d$. If $L(a,b)\tr$ is integral then
+$sa\equiv-tb\pmod d$. Squaring and using $t^2\equiv-s^2\pmod d$ gives
+$d\mid a^2+b^2=U_p$.
+
+The recurrence gives $\gcd(U_j,U_{j+1})=1$ and, for $m\ge1,n\ge0$,
+$U_{m+n}=U_mU_{n+1}+U_{m-1}U_n$. The latter follows by induction on $n$.
+The Euclidean algorithm on the indices now gives
+$\gcd(U_m,U_n)=U_{\gcd(m,n)}$. In particular, terms at distinct prime
+indices are coprime. For $d>1$ the matrix can therefore give integer
+coordinates at at most one prime index. For $d=1$ it is a signed
+permutation. Both conclusions contradict infinitely many exceptions.
+\end{proof}
+
+\paragraph{Effective determination.}
+Treat the two parities separately and discard any component on which a
+chosen denominator vanishes identically. If $f^2+g^2-H$ is nonzero,
+a root bound for its numerator bounds all possible $T=\alpha^h$.
+If the identity holds and a reduced denominator $Q$ in Lemma~\ref{laurent}
+is not a monomial, its norm exceeds $|N(C)|$ beyond an effectively
+computable bound. Indeed, for $T\ge1$ large enough the leading term
+of $Q(T)$ and the trailing term of $Q^\sigma(e/T)$ each exceed the sum
+of the other terms in absolute value by a factor of at least two. The
+absolute norm is then at least $|q_n\sigma(q_m)|T^{n-m}/4$.
+When both denominators are monomials, compute $L$ as in
+Lemma~\ref{linear}. If $d>1$, the transition $(a,b)\mapsto(b,kb+a)$
+is invertible modulo $d$. The state $(0,1)$ returns after some
+$M\le d^2$ steps, so $d\mid U_M$. For any possible prime $p$ the gcd
+identity forces $p\mid M$. Testing the finitely many candidates, excluding
+poles of the original formulas, gives precisely the exceptional set.
+
+\section{A fixed rotation at composite Pell indices}
+For the Pell sequence $P_n=U_n$ with $k=2$ consider
+\[
+ L=\frac15\begin{pmatrix}3&-4\\4&3\end{pmatrix}.
+\]
+At $h=4$ the input is $(P_4,P_5)=(12,29)$ and the output is $(-16,27)$.
+Thus $P_9=985=12^2+29^2=16^2+27^2$. Modulo $5$ the state $(P_0,P_1)$
+returns at $h=12$, since $(P_{12},P_{13})=(13860,33461)\equiv(0,1)$.
+Every $h=4+12j$ therefore gives an integral output under the same
+rotation. The indices $2h+1=9+24j$ are composite.
+
+For a signed permutation $E$, the kernel of $L-E$ has dimension at most
+one, as $L\ne E$. Each such line contains at most one of the positive
+primitive pairs $(P_h,P_{h+1})$ on this progression. Indeed, their
+coordinates are coprime and grow strictly with $h$. Except for finitely
+many of these pairs the output is inequivalent to the input. This gives an
+infinite family where the construction succeeds if the prime-index
+hypothesis is dropped.
+
+\paragraph{Proof development.}
+ChatGPT using GPT-6.2 Astra developed the argument and wrote this manuscript.
+
+\begin{thebibliography}{9}
+\bibitem{bclm}
+P. Berrizbeitia, R. Chapman, F. Luca and A. Mendoza,
+Quadratic forms representing $p$th terms of Lucas sequences,
+\emph{Journal of Number Theory} \textbf{175} (2017), 134--139.
+\href{https://doi.org/10.1016/j.jnt.2016.11.021}{doi:10.1016/j.jnt.2016.11.021}.
+\bibitem{bravo}
+J. J. Bravo, F. Luca and F. Pomeo,
+An exponential Diophantine equation with generalized Pell numbers,
+\emph{Bulletin of the Brazilian Mathematical Society, New Series}
+\textbf{56} (2025), article 56.
+\href{https://doi.org/10.1007/s00574-025-00478-z}{doi:10.1007/s00574-025-00478-z}.
+\bibitem{cz}
+P. Corvaja and U. Zannier,
+Finiteness of integral values for the ratio of two linear recurrences,
+\emph{Inventiones Mathematicae} \textbf{149} (2002), 431--451.
+\href{https://doi.org/10.1007/s002220200221}{doi:10.1007/s002220200221}.
+\end{thebibliography}
+\end{document}
